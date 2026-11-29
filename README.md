@@ -22,7 +22,7 @@ The fork is intentionally thin. It preserves full compatibility with the OpenWrt
 * Wake-on-LAN management through LuCI.
 * Kernel-based SMB/CIFS file server with Web Services Dynamic Discovery for improved Windows network discovery.
 * DLNA/UPnP media server for sharing multimedia content over the network.
-* LuCI-based file manager, command runner, apk package management and embedded web server configuration.
+* LuCI-based file manager, command runner and embedded web server configuration.
 * Compressed RAM-based block devices (ZRAM) using the Zstd compression algorithm.
 * TCP BBR as the default TCP congestion-control algorithm.
 * Hardware and Software flow offloading through nftables to accelerate packet forwarding and reduce CPU overhead.
@@ -51,7 +51,6 @@ The fork is intentionally thin. It preserves full compatibility with the OpenWrt
 * **libopenssl** + `libustream-openssl` — OpenSSL TLS library and ustream integration.
 * **luci-app-commands** — LuCI command runner.
 * **luci-app-filemanager** — LuCI file manager.
-* **luci-app-package-manager** — LuCI package management UI for apk.
 * **luci-app-uhttpd** — LuCI configuration for the embedded web server.
 * **luci-app-wifihistory** — Wi-Fi client history visualization.
 * **luci-theme-argon** + `luci-app-argon-config` + **luci-theme-footstrap** — LuCI themes and theme configuration.
@@ -65,8 +64,10 @@ The fork is intentionally thin. It preserves full compatibility with the OpenWrt
 * **wireguard-tools** + `kmod-wireguard` + `luci-proto-wireguard` — WireGuard VPN.
 * **zram-swap** + `kmod-zram` — ZRAM swap with Zstd compression.
 
-> **Note:** Bandix requires switching to *software flow offloading* during traffic monitoring. 
-> If you enable Bandix, change the *flow offloading* setting under Network → Firewall.
+#### Notes
+
+* Bandix requires switching to *software flow offloading* during traffic monitoring. If you enable Bandix, change the *flow offloading* setting under Network → Firewall.
+* SmartWrt images ship without a package manager CLI (apk/opkg) by design. Installing additional packages at runtime is not supported; the firmware is self-contained. Package requests or suggestions can be submitted through the GitHub issues, or the packages can be compiled by the user if desired.
 
 ## Status and Usage
 
